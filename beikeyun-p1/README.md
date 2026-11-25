@@ -6,7 +6,7 @@ English · [简体中文](README.zh-CN.md)
 
 The Beikeyun P1 is a private-cloud NAS appliance from Meibeike. Beyond basic personal cloud storage, the vendor built in a "share your idle bandwidth for rewards" mining scheme. When the scheme collapsed — rewards went to zero and the company shut down operations — large numbers of Beikeyun units flooded the second-hand market at rock-bottom prices.
 
-![BeikeYun P1](https://web.archive.org/web/20210730230732im_/http://www.meibeike.com/Uploads/goods/1528097002.jpg)
+![BeikeYun P1](images/beikeyun-p1.jpg)
 
 
 
@@ -40,7 +40,7 @@ The Beikeyun P1 is a private-cloud NAS appliance from Meibeike. Beyond basic per
 Teardown and component photos are in [images](./images):
 
 - [outside](./images/outside): device exterior — top, bottom and rear I/O
-- [inside](./images/inside): mainboard top/bottom and the indicator LED sub-board
+- [inside](./images/inside): mainboard top/bottom, the indicator LED sub-board and the NOR flash pads
 - [chips](./images/chips): chip close-ups
 
 
@@ -53,11 +53,25 @@ Teardown and component photos are in [images](./images):
 
 
 
+## Loader Mode
+
+Power on while holding the button shown below to enter U-Boot loader mode.
+
+<img src="./images/debug/loader-mode.jpg" alt="loader-mode" style="zoom:25%;" />
+
 ## Maskrom Mode
 
 The empty header on the right is for the USB 2.0 download port and requires soldering. The two contact points on the left are the MaskRom shorting pads; short them before powering on to enter Maskrom mode.
 
-![Maskrom Mode](./images/debug/maskrom.jpg)
+<img src="./images/debug/maskrom.jpg" alt="Maskrom Mode" style="zoom:25%;" />
+
+
+
+## NOR Flash Pads
+
+An unpopulated SOIC-8 SPI NOR flash footprint is reserved on the mainboard.
+
+<img src="./images/inside/nor-flash-pad.jpg" alt="NOR flash pads" style="zoom:25%;" />
 
 
 

@@ -6,7 +6,7 @@
 
 贝壳云 P1 是美贝壳（Meibeike）推出的私有云盘（NAS）硬件。除了基本的私有云存储功能外，官方还为其内置了"共享闲置带宽赚取收益"的挖矿玩法。随着项目矿难（挖矿收益归零、官方停止运营），大量贝壳云设备以极低的价格流入二手市场。
 
-![BeikeYun P1](https://web.archive.org/web/20210730230732im_/http://www.meibeike.com/Uploads/goods/1528097002.jpg)
+![BeikeYun P1](images/beikeyun-p1.jpg)
 
 
 
@@ -53,13 +53,25 @@
 
 
 
+## Loader 模式 
+
+按住下图所示的按钮上电进入 U-Boot 的 loader 模式。
+
+<img src="./images/debug/loader-mode.jpg" alt="loader-mode" style="zoom:25%;" />
+
 ## Maskrom 模式
 
 右侧空焊盘为 USB 2.0 下载口，需自行焊接排针。左侧两个触点为 MaskRom 短接点；上电前将其短接即可进入 Maskrom 模式。
 
-![Maskrom 模式](./images/debug/maskrom.jpg)
+<img src="./images/debug/maskrom.jpg" alt="Maskrom 模式" style="zoom:25%;" />
 
 
+
+## NOR Flash 焊盘
+
+主板上预留了 SOIC-8 SPI NOR Flash 焊盘，出厂未贴。
+
+<img src="./images/inside/nor-flash-pad.jpg" alt="NOR Flash 焊盘" style="zoom:25%;" />
 
 ## 设备树
 
