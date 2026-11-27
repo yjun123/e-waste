@@ -32,6 +32,7 @@ The Beikeyun P1 is a private-cloud NAS appliance from Meibeike. Beyond basic per
 | USB 3.0       | 4 * Host |
 | HDMI          | 1 * 2.0a |
 | Ethernet      | 1 * 10/100/1000M RJ45 |
+| LED           | Red and white LEDs |
 
 
 
@@ -94,6 +95,26 @@ An unpopulated SOIC-8 SPI NOR flash footprint is reserved on the mainboard.
 ## Mainline Linux
 
 No driver patches are required for this device — all hardware is already supported by mainline Linux; only a device tree is missing.
+
+
+
+### Peripheral Status
+
+Actual (tested) status of each peripheral on the mainline kernel:
+
+- ✅ works
+- ❌ broken
+- 🟡 partially working
+- ⬜ untested
+
+| Peripheral | Status | Notes |
+| ---------- | ------ | ----- |
+| eMMC | ✅ | |
+| USB Hub | 🟡 | some ports enumerate USB drives as High-Speed devices |
+| Gigabit Ethernet | ✅ | |
+| Video - HDMI | ✅ | |
+| Audio - HDMI | ✅ | |
+| LED | ✅ | |
 
 
 
