@@ -30,6 +30,7 @@ The Beikeyun P1 is a private-cloud NAS appliance from Meibeike. Beyond basic per
 | ------------- | ----------- |
 | DC-in         | 12V DC barrel jack |
 | USB 3.0       | 4 * Host |
+| USB 2.0       | 4-pin through-hole pads on the back of the board, see [Maskrom Mode](#maskrom-mode) |
 | HDMI          | 1 * 2.0a |
 | Ethernet      | 1 * 10/100/1000M RJ45 |
 | LED           | Red and white LEDs |
@@ -62,7 +63,7 @@ Power on while holding the button shown below to enter U-Boot loader mode.
 
 ## Maskrom Mode
 
-The empty header on the right is for the USB 2.0 download port and requires soldering. The two contact points on the left are the MaskRom shorting pads; short them before powering on to enter Maskrom mode.
+The four through-holes on the right are the USB 2.0 download port — there is no physical USB connector on board; the signals are routed to these holes, so solder a pin header or socket to them first. The two contact points on the left are the MaskRom shorting pads; short them before powering on to enter Maskrom mode.
 
 <img src="./images/debug/maskrom.jpg" alt="Maskrom Mode" style="zoom:25%;" />
 
@@ -111,6 +112,7 @@ Actual (tested) status of each peripheral on the mainline kernel:
 | ---------- | ------ | ----- |
 | eMMC | ✅ | |
 | USB Hub | 🟡 | some ports enumerate USB drives as High-Speed devices |
+| USB 2.0 | ✅ | usable after soldering a header or socket to the through-hole pads |
 | Gigabit Ethernet | ✅ | |
 | Video - HDMI | ✅ | |
 | Audio - HDMI | ✅ | |
