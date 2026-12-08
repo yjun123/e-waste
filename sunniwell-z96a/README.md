@@ -111,7 +111,7 @@ Thanks to [bingo1991](https://github.com/bingo1991) and [kemp233](https://github
 
 #### Mainline (not upstream)
 
-- **Later revision (Type‑C)** — [rk3568-sunniwell-z96a-typec.dts](https://github.com/yjun123/linux/blob/add_sunniwell_z96a/arch/arm64/boot/dts/rockchip/rk3568-sunniwell-z96a-typec.dts)
+- **Later revision (Type‑C)** — [rk3568-sunniwell-z96a-typec.dts](https://github.com/yjun123/linux/blob/add_sunniwell_z96a_typec_v7.3.y/arch/arm64/boot/dts/rockchip/rk3568-sunniwell-z96a-typec.dts)
 
 
 
@@ -147,13 +147,13 @@ Mainline support status for the key peripherals.
 | Keyboard           | SinoWealth SH61F83Q  | `usbhid` (USB HID)                                           | Mainline                                                     |
 | Touchpad           | SinoWealth SH61F83Q  | `usbhid` (USB HID)                                           | Mainline                                                     |
 | Camera             | Microdia 0c45:6368   | `uvcvideo` (USB UVC)                                         | Mainline                                                     |
-| Display            | BOE NV140FHD-N43     | `rockchip-vop` (DRM) + Analogix `analogix_dp` (eDP) + `phy-rockchip-naneng-edp` (PHY) + `panel-edp` | `rockchip-vop` mainline. eDP support has been accepted; the eDP phy and dtsi are still being iterated, thanks to Damon Ding's work: [[PATCH v4 0/6] Add eDP support for RK3568](https://lore.kernel.org/dri-devel/20261030064905.2248999-1-damon.ding@rock-chips.com/). Panel support has landed in mainline: [[PATCH] drm/panel-edp: Add BOE NV140FHD-N43 panel](https://lore.kernel.org/dri-devel/20261011164417.151770-1-jerrysteve1101@gmail.com/) |
+| Display            | BOE NV140FHD-N43     | `rockchip-vop` (DRM) + Analogix `analogix_dp` (eDP) + `phy-rockchip-naneng-edp` (PHY) + `panel-edp` | `rockchip-vop` is in mainline. eDP, PHY and dtsi support has been accepted and is expected to land in 7.5, thanks to Damon Ding's work: [[PATCH v6 0/4] Add eDP support for RK3568](https://lore.kernel.org/linux-rockchip/20261114083339.600986-1-damon.ding@rock-chips.com/). The panel driver has landed in mainline: [[PATCH] drm/panel-edp: Add BOE NV140FHD-N43 panel](https://lore.kernel.org/dri-devel/20261011164417.151770-1-jerrysteve1101@gmail.com/) |
 | Audio ADC          | Everest ES7202       | `snd_soc_es7202`                                             | Accepted by linux-sound, expected to land in 7.5: [[PATCH v3 0/2] ASoC: codecs: Add Everest ES7202 support](https://lore.kernel.org/linux-sound/20261101080926.267041-1-jerrysteve1101@gmail.com/) |
 | Audio Amplifier    | Awinic AW8737AFCR    | `simple-amplifier` (GPIO `enable-gpios`)                     | Mainline                                                     |
 | USB Hub            | Genesys Logic GL852G | `usbcore` (generic hub)                                      | Mainline                                                     |
 | Hall Effect Switch | Magnesensor MH248    | — (GPIO interrupt, no dedicated driver)                      | Not needed (GPIO)                                            |
 | Type-C Controller   | Hynetek HUSB311      | `tcpci_rt1711h` (tcpm)                                              | Mainline (since v7.1)                                        |
-| Battery Charger    | SouthChip SC8886S    | `bq257xx` (power_supply)                                                            | Reuses mainline bq257xx; driver in development, pending upstream submission: [sc8886s](https://github.com/yjun123/linux/commits/add_sunniwell_z96a/) |
+| Battery Charger    | SouthChip SC8886S    | `bq257xx` (power_supply)                                                            | Reuses mainline bq257xx, currently under review on the mailing list: [[PATCH 0/8] mfd: bq257xx: Add support for the Southchip SC8886S](https://lore.kernel.org/mfd/20261208150146.591931-1-jerrysteve1101@gmail.com/) |
 | DC-DC              | Torch TCS4525        | `fan53555` (regulator)                                       | Mainline (since v5.13)                                       |
 
 

@@ -38,7 +38,7 @@
 | 摄像头 | Microdia Sonix 摄像头 / USB 2.0 / UVC 1.00 / 0c45:6368 |
 | Type-C 控制器 | Hynetek [HUSB311BLA](https://www.hynetek.com/2422.html) / CC 检测 / QFN-14L |
 | USB 3.1 切换开关 | 未知 / D3EB 2342 F1 |
-| 快充芯片 | 未知 / 15V / QFN20 / 疑似QC / 在主板背面靠经充电口位置 /
+| 快充芯片 | 未知 / 15V / QFN20 / 疑似QC / 在主板背面靠经充电口位置 |
 | 电池充电芯片 | SouthChip [SC8886SQDER](https://www.southchip.com/product/SC8886S) / 8A / QFN-32 |
 | 电池 | SHT [3585130-2S](https://www.newlaptopaccessory.com/cn/sht-3585130-2s-3585130-7.4v-37wh-batteries-p-11746.html) / 5000mAh / 37Wh / 8.4V（2S） |
 | 霍尔开关 | Yasemi Magnesensor [MH248](https://www.yasemi.com.cn/productinfo/2155346.html?templateId=1133605) |
@@ -111,7 +111,7 @@ RK3568 是上游 Linux 支持最好的 Rockchip SoC 之一。
 
 #### 主线（not upstream）
 
-- **后期版本（Type‑C）** — [rk3568-sunniwell-z96a-typec.dts](https://github.com/yjun123/linux/blob/add_sunniwell_z96a/arch/arm64/boot/dts/rockchip/rk3568-sunniwell-z96a-typec.dts)
+- **后期版本（Type‑C）** — [rk3568-sunniwell-z96a-typec.dts](https://github.com/yjun123/linux/blob/add_sunniwell_z96a_typec_v7.3.y/arch/arm64/boot/dts/rockchip/rk3568-sunniwell-z96a-typec.dts)
 
 
 
@@ -147,13 +147,13 @@ RK3568 是上游 Linux 支持最好的 Rockchip SoC 之一。
 | 键盘 | SinoWealth SH61F83Q | `usbhid`（USB HID） | 主线 |
 | 触控板 | SinoWealth SH61F83Q | `usbhid`（USB HID） | 主线 |
 | 摄像头 | Microdia 0c45:6368 | `uvcvideo`（USB UVC） | 主线 |
-| 显示屏 | BOE NV140FHD-N43 | `rockchip-vop`（DRM）+ Analogix `analogix_dp`（eDP）+ `phy-rockchip-naneng-edp`（PHY）+ `panel-edp` | `rockchip-vop` 已主线。eDP 的支持已经被接受，eDP phy 和 dtsi 仍在迭代中,感谢 Damon Ding 的工作：[[PATCH v4 0/6] Add eDP support for RK3568](https://lore.kernel.org/dri-devel/20261030064905.2248999-1-damon.ding@rock-chips.com/)。面板的支持已进入主线：[[PATCH] drm/panel-edp: Add BOE NV140FHD-N43 panel](https://lore.kernel.org/dri-devel/20261011164417.151770-1-jerrysteve1101@gmail.com/) |
-| 音频 ADC | Everest ES7202 | `snd_soc_es7202` | 已被 linux-sound 接受，预计 7.5 进入主线:[[PATCH v3 0/2] ASoC: codecs: Add Everest ES7202 support](https://lore.kernel.org/linux-sound/20261101080926.267041-1-jerrysteve1101@gmail.com/) |
+| 显示屏 | BOE NV140FHD-N43 | `rockchip-vop`（DRM）+ Analogix `analogix_dp`（eDP）+ `phy-rockchip-naneng-edp`（PHY）+ `panel-edp` | `rockchip-vop` 已进入主线。eDP、PHY 与 dtsi 的支持已被接受，预计将于 7.5 合入主线，感谢 Damon Ding 的工作：[[PATCH v6 0/4] Add eDP support for RK3568](https://lore.kernel.org/linux-rockchip/20261114083339.600986-1-damon.ding@rock-chips.com/)。面板驱动已合入主线：[[PATCH] drm/panel-edp: Add BOE NV140FHD-N43 panel](https://lore.kernel.org/dri-devel/20261011164417.151770-1-jerrysteve1101@gmail.com/) |
+| 音频 ADC | Everest ES7202 | `snd_soc_es7202` | 已被 linux-sound 接受，预计将于 7.5 合入主线：[[PATCH v3 0/2] ASoC: codecs: Add Everest ES7202 support](https://lore.kernel.org/linux-sound/20261101080926.267041-1-jerrysteve1101@gmail.com/) |
 | 音频功放 | Awinic AW8737AFCR | `simple-amplifier`（GPIO `enable-gpios`） | 主线 |
 | USB Hub | Genesys Logic GL852G | `usbcore`（generic hub） | 主线 |
 | 霍尔开关 | Magnesensor MH248 | —（GPIO 中断，无需专用驱动） | 无需（GPIO） |
 | Type-C 控制器 | Hynetek HUSB311 | `tcpci_rt1711h`（tcpm） | 主线（自 v7.1） |
-| 电池充电芯片 | SouthChip SC8886S | `bq257xx`（power_supply） | 复用主线 bq257xx，驱动开发中，待提交上游：[sc8886s](https://github.com/yjun123/linux/commits/add_sunniwell_z96a/) |
+| 电池充电芯片 | SouthChip SC8886S | `bq257xx`（power_supply） | 复用主线 bq257xx 驱动，相关补丁正在邮件列表中评审：[[PATCH 0/8] mfd: bq257xx: Add support for the Southchip SC8886S](https://lore.kernel.org/mfd/20261208150146.591931-1-jerrysteve1101@gmail.com/) |
 | DC-DC | Torch TCS4525 | `fan53555`（regulator） | 主线（自 v5.13） |
 
 
