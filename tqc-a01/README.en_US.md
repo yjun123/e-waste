@@ -35,6 +35,7 @@
 | MicroSD      | * 1 |
 | Infrared     | * 1 |
 | Bluetooth    | integraed in AP6212 BCM43430A1 *1 |
+| LED | Blue power indicator |
 
 
 
@@ -110,7 +111,7 @@ Actual (tested) status of each peripheral on the mainline kernel:
 | eMMC               | ✅      |                                                              |
 | Wi-Fi (AP6212)     | ✅      |                                                              |
 | Bluetooth (AP6212) | ✅      |                                                              |
-| Ethernet           | ✅      | Merged for v7.4.                                             |
+| Ethernet           | ✅      | The AC200 ephy driver was merged in v7.4; the H6 dtsi and board-level configuration will be merged into mainline in v7.5. Needs extra patches [v7.3.y-enhance_tqc_a01_support](https://github.com/yjun123/linux/tree/v7.3.y-enhance_tqc_a01_support) |
 | Display - HDMI     | ✅      |                                                              |
 | USB 2.0 OTG (Type-A) | ✅  | Works in Host mode by default; once configured as OTG, its role can be switched dynamically in software |
 | USB 3.0 Host (Type-A) | ✅ |                                                              |
@@ -151,7 +152,7 @@ Add symlink config for brcmfmac43430-sdio.ultrapower,taiqicat-a01.txt: [WHENCE: 
 
 ## Mainline U-Boot
 
-see [uboot-tqc-a01](https://github.com/Izumiko/uboot-tqc-a01)
+Preparing to submit to U-Boot mainline: [yjun123/u-boot - add_support_tqc_a01](https://github.com/yjun123/u-boot/tree/add_support_tqc_a01)
 
 
 

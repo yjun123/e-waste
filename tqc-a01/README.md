@@ -35,6 +35,7 @@
 | MicroSD      | * 1 |
 | 红外     | * 1 |
 | 蓝牙    | 集成于 AP6212 BCM43430A1 *1 |
+| LED | 电源蓝色指示灯 |
 
 
 
@@ -110,7 +111,7 @@ https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/allwinner/sun5
 | eMMC               | ✅      |                                                              |
 | Wi-Fi (AP6212)     | ✅      |                                                              |
 | 蓝牙 (AP6212) | ✅      |                                                              |
-| 以太网           | ✅      | 已合入 v7.4。                                             |
+| 以太网           | ✅      | AC200 ephy 驱动已合入 v7.4； h6 dtsi 和 板级配置将在 v7.5 合入主线。需要额外补丁 [v7.3.y-enhance_tqc_a01_support](https://github.com/yjun123/linux/tree/v7.3.y-enhance_tqc_a01_support) |
 | 显示 - HDMI     | ✅      |                                                              |
 | USB 2.0 OTG （Type-A） | ✅      | 默认工作在 Host 模式；配置为 OTG 模式后，支持软件动态切换角色 |
 | USB 3.0 Host （Type-A） | ✅      |                                                              |
@@ -151,7 +152,7 @@ Arch Linux ARM 用户可从 AUR 安装。
 
 ## 主线 U-Boot
 
-参见 [uboot-tqc-a01](https://github.com/Izumiko/uboot-tqc-a01)
+准备提交 U-Boot 主线：[yjun123/u-boot - add_support_tqc_a01](https://github.com/yjun123/u-boot/tree/add_support_tqc_a01)
 
 
 
