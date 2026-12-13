@@ -1,5 +1,7 @@
 # Rokid Mini 若琪 繁星 RP105
 
+English · [简体中文](Readme.zh-CN.md)
+
 An entry-level desktop smart speaker launched by Rokid, featuring a 4-microphone array and a
 
 circular RGB LED ring and a ring-shaped touch keys.
