@@ -33,8 +33,8 @@ https://github.com/rokid/docs/blob/master/rokidos-linux-docs/reference/dev_board
 | 立体声 DAC | 顺芯 Everest-semi [ES7154](https://www.pawpaw.cn/media/documents/2021-12/ES7154_DS.pdf)/I2S 音频输入 |
 | 音频功放 | 华润矽威 Powtech [PT5305N](https://www.sunnyqi.com/blog/post/687.html)/3W/Class D |
 | 电容触摸 IC | 微芯 Microchip [CAP1114](https://ww1.microchip.com/downloads/en/DeviceDoc/00002444A.pdf)/14 通道 |
-| LED 驱动 1 | 芯成 ISSI [IS31FL3236A](https://assets.sourcengine.com/datasheets/aa297992-b93d-4ac6-847c-3ccfa56f72ec.pdf)/QFN-44/36 通道 |
-| LED 驱动 2 | 芯成 ISSI [IS31FL3193](https://item.szlcsc.com/datasheet/IS31FL3193-DLS2-TR/2745272.html)/DFN-10/3 通道 |
+| 环形 LED 驱动 IC | 芯成 ISSI [IS31FL3236A](https://assets.sourcengine.com/datasheets/aa297992-b93d-4ac6-847c-3ccfa56f72ec.pdf)/QFN-44/36 通道 |
+| 中央 LED 驱动 IC | 芯成 ISSI [IS31FL3193](https://item.szlcsc.com/datasheet/IS31FL3193-DLS2-TR/2745272.html)/DFN-10/3 通道 |
 | LED | 12 通道环形 RGB LED 灯环，由 *IS31FL3236A* 驱动；中央 RGB LED，由 *IS31FL3193* 驱动 |
 | 触摸按键 | 9 个电容触摸按键，连接至 *CAP1114* |
 | 麦克风 | 4 麦克风阵列 |
@@ -126,7 +126,7 @@ NAND 支持仍在开发中，在 [mainline-u-boot-support-matrix](https://linux-
 
 主线 Linux 目前支持 AXG 系列、S400 开发板和 jethome-jethub。
 
-见 https://github.com/yjun123/linux/tree/add_rokid_rp105_support
+见 https://github.com/yjun123/linux/tree/add_rokid_rp105_support_v7.3.y
 
 
 
@@ -136,17 +136,48 @@ NAND 支持仍在开发中，在 [mainline-u-boot-support-matrix](https://linux-
 
 
 
-要让 Rokid Mini RP105 的 IS31FL3236A 正常工作，需要修改现有的 **leds-is31fl32xx** 驱动，见：
+### 设备树
 
-https://github.com/yjun123/linux/commits/feat_is31fl32xx_enhanced/
+- Rokid Mini RP105（未进入主线）：[meson-axg-rokid-mini-rp105.dts](https://github.com/yjun123/linux/blob/add_rokid_rp105_support_v7.3.y/arch/arm64/boot/dts/amlogic/meson-axg-rokid-mini-rp105.dts)
 
-要让 Rokid Mini RP105 的 IS31FL3193 正常工作，需要修改现有的 **leds-is31fl319x** 驱动，见：
 
-https://github.com/yjun123/linux/commits/fix_is31fl319x
 
-要让 Rokid Mini RP105 的 CAP1114 正常工作，需要修改现有的 **cap11xx** 驱动，见：
+### 驱动
 
-https://github.com/yjun123/linux/commits/add_cap1114_support
+关键外设的主线支持状态。
+
+| 组件             | 芯片                | 主线驱动                        | 状态                                                         |
+| ---------------- | ------------------- | ------------------------------- | ------------------------------------------------------------ |
+| NAND 闪存        | K9F4G08U0F-SCB0     | `meson-nand` (MTD RAW NAND)     | 主线                                                         |
+| WiFi             | AP6212 (BCM43430a1) | `brcmfmac`                      | 主线                                                         |
+| 蓝牙             | AP6212 (BCM43430a1) | `hci_uart` + `btbcm`            | 主线                                                         |
+| 环形 LED 驱动 IC  | IS31FL3236A         | `is31fl32xx`                    | 主线。驱动支持，dt-bindings 支持和优化待提交主线 [feat_is31fl32xx_enhanced](https://github.com/yjun123/linux/commits/feat_is31fl32xx_enhanced/) |
+| 中央 LED 驱动 IC | IS31FL3193          | `is31fl319x`                    | 主线                                                         |
+| 麦克风           | -                   | `axg-pdm`                       | 主线。驱动支持，dt-bindings 未更新                           |
+| 扬声器           | ES7154 + PT5305N    | `axg-sound-card` + `axg-tdmout` | 主线                                                         |
+| 电容触摸 IC      | CAP1114             | `cap11xx` (input/keyboard)      | 主线。CAP1114 支持已于 7.3 合入主线                          |
+
+
+
+### 外设状态
+
+各外设在主线内核上的实际（测试）状态：
+
+- ✅ 正常
+- ❌ 异常
+- 🟡 部分可用
+- ⬜ 未测试
+
+| 外设             | 状态 | 备注 |
+| ---------------- | ---- | ---- |
+| NAND 闪存        | ✅    |      |
+| WiFi             | ✅    |      |
+| 蓝牙             | ✅    |      |
+| 环形 LED 驱动 IC  | ✅    |      |
+| 中央 LED 驱动 IC | ✅    |      |
+| 麦克风           | ❌    |      |
+| 扬声器           | ⬜    |      |
+| 电容触摸 IC      | ✅    |      |
 
 
 

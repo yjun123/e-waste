@@ -2,15 +2,13 @@
 
 English · [简体中文](Readme.zh-CN.md)
 
-An entry-level desktop smart speaker launched by Rokid, featuring a 4-microphone array and a
-
-circular RGB LED ring and a ring-shaped touch keys.
+An entry-level desktop smart speaker launched by Rokid, featuring a 4-microphone array, a circular RGB LED ring and ring-shaped touch keys.
 
 ![RP105](./Images/Exterior/RP105.jpg)
 
 
 
-## Officail Documents
+## Official Documents
 
 ~~https://developer.rokid.com/docs/rokidos-linux-docs/reference/dev_board/amlogic/usermanual_a113.html#amlogica113~~
 
@@ -34,13 +32,13 @@ The schematic diagram is currently unavailable.
 | Wireless Module   | 802.11b/g/n BT4.0 AMPAK [AP6212](https://fccid.io/PJ5-AX905/User-Manual/User-manual-3321089.pdf)/C11310661 1905/1T1R |
 | Stereo DAC        | Everest-semi [ES7154](https://www.pawpaw.cn/media/documents/2021-12/ES7154_DS.pdf)/I2S audio input |
 | Audio Power Amp   | Powtech [PT5305N](https://www.sunnyqi.com/blog/post/687.html)/3W/Class D |
-| Cap Touch IC      | Microchip [CAP1114](https://ww1.microchip.com/downloads/en/DeviceDoc/00002444A.pdf)/14 channels |
-| LED Driver 1      | ISSI [IS31FL3236A](https://assets.sourcengine.com/datasheets/aa297992-b93d-4ac6-847c-3ccfa56f72ec.pdf)/QFN-44/36 channels |
-| LED Driver 2      | ISSI [IS31FL3193](https://item.szlcsc.com/datasheet/IS31FL3193-DLS2-TR/2745272.html)/DFN-10/3 channels |
+| Capacitive touch IC | Microchip [CAP1114](https://ww1.microchip.com/downloads/en/DeviceDoc/00002444A.pdf)/14 channels |
+| Ring LED Driver IC | ISSI [IS31FL3236A](https://assets.sourcengine.com/datasheets/aa297992-b93d-4ac6-847c-3ccfa56f72ec.pdf)/QFN-44/36 channels |
+| Center LED Driver IC | ISSI [IS31FL3193](https://item.szlcsc.com/datasheet/IS31FL3193-DLS2-TR/2745272.html)/DFN-10/3 channels |
 | LED               | 12-channel circular RGB LED ring driven by *IS31FL3236A*, central RGB LED driven by *IS31FL3193* |
 | Touch keys        | 9 capacitive touch keys connected to *CAP1114*               |
 | Microphone        | 4-microphone array                                           |
-| Speaker           | Single 27 mm full-range speaker, 4 Ω impedance,driven by *PT5305N* |
+| Speaker           | Single 27 mm full-range speaker, 4 Ω impedance, driven by *PT5305N* |
 
 
 
@@ -80,11 +78,11 @@ Level: 3.3V
 
 
 
-## Leds
+## LEDs
 
-![Leds placement](Images/Led/Leds-placement.jpg)
+![LED placement](Images/Led/Leds-placement.jpg)
 
-| Driver IC   | Led  | Drvier IC Pin                                                |
+| Driver IC   | LED  | Driver IC Pin                                                |
 | ----------- | ---- | ------------------------------------------------------------ |
 | IS31FL3236A | 1    | <span style="color: green;">OUT1</span>, <span style="color: blue;">OUT2</span>, <span style="color: red;">OUT3</span> |
 |             | 2    | <span style="color: green;">OUT4</span>, <span style="color: blue;">OUT5</span>, <span style="color: red;">OUT6</span> |
@@ -128,7 +126,7 @@ see https://github.com/yjun123/u-boot/tree/amlogic
 
 The mainline Linux currently supports the AXG series, the S400 development board, and the jethome-jethub.
 
-see https://github.com/yjun123/linux/tree/add_rokid_rp105_support
+see https://github.com/yjun123/linux/tree/add_rokid_rp105_support_v7.3.y
 
 
 
@@ -138,17 +136,48 @@ Boot the kernel via Amlogic USB Boot using [pyamlboot](https://github.com/supern
 
 
 
-To support the Rokid Mini RP105 with the IS31FL3236A, modifications to the existing **leds-is31fl32xx** driver are required, see:
+### Device Tree
 
-https://github.com/yjun123/linux/commits/feat_is31fl32xx_enhanced/
+- Rokid Mini RP105 (not upstream): [meson-axg-rokid-mini-rp105.dts](https://github.com/yjun123/linux/blob/add_rokid_rp105_support_v7.3.y/arch/arm64/boot/dts/amlogic/meson-axg-rokid-mini-rp105.dts)
 
-To support the Rokid Mini RP105 device with the IS31FL3193, modifications to the existing **leds-is31fl319x** driver are required, see:
 
-https://github.com/yjun123/linux/commits/fix_is31fl319x
 
-To support the Rokid Mini RP105 device with the CAP1114, modifications to the existing **cap11xx** driver are required, see:
+### Drivers
 
-https://github.com/yjun123/linux/commits/add_cap1114_support
+Mainline support status of key peripherals.
+
+| Component           | Chip                | Mainline driver                 | Status                                                       |
+| ------------------- | ------------------- | ------------------------------- | ------------------------------------------------------------ |
+| NAND Flash          | K9F4G08U0F-SCB0     | `meson-nand` (MTD RAW NAND)     | Mainline                                                     |
+| WiFi                | AP6212 (BCM43430a1) | `brcmfmac`                      | Mainline                                                     |
+| Bluetooth           | AP6212 (BCM43430a1) | `hci_uart` + `btbcm`            | Mainline                                                     |
+| Ring LED driver IC  | IS31FL3236A         | `is31fl32xx`                    | Mainline. Driver support present; dt-bindings support and enhancements pending upstream submission [feat_is31fl32xx_enhanced](https://github.com/yjun123/linux/commits/feat_is31fl32xx_enhanced/) |
+| Center LED driver IC | IS31FL3193         | `is31fl319x`                    | Mainline                                                     |
+| Microphone          | -                   | `axg-pdm`                       | Mainline. Driver support present; dt-bindings not updated    |
+| Speaker             | ES7154 + PT5305N    | `axg-sound-card` + `axg-tdmout` | Mainline                                                     |
+| Capacitive touch IC | CAP1114             | `cap11xx` (input/keyboard)      | Mainline. CAP1114 support landed in 7.3                      |
+
+
+
+### Peripheral status
+
+Actual (tested) status of each peripheral on the mainline kernel:
+
+- ✅ works
+- ❌ broken
+- 🟡 partially working
+- ⬜ untested
+
+| Peripheral           | Status | Notes |
+| -------------------- | ------ | ----- |
+| NAND Flash           | ✅     |       |
+| WiFi                 | ✅     |       |
+| Bluetooth            | ✅     |       |
+| Ring LED driver IC   | ✅     |       |
+| Center LED driver IC | ✅     |       |
+| Microphone           | ❌     |       |
+| Speaker              | ⬜     |       |
+| Capacitive touch IC  | ✅     |       |
 
 
 
