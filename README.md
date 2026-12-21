@@ -42,6 +42,10 @@
 
 - 锐角云 Acute Angle Cloud
 
+## GPON ONU
+
+- 诺基亚 G-1425-MB 智能家庭网关 Nokia G-1425-MB GPON Smart Home Gateway
+
 ## Laptop
 
 - 朝歌 Z96A 云笔记本电脑 Sunniwell Z96A Cloud Laptop
